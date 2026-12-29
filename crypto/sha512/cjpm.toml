@@ -11,7 +11,7 @@
   override-compile-option = ""
   link-option = ""
   package-configuration = {}
-  license = "BSD-3-Clause"
+  license = ["BSD-3-Clause"]
   repository = "https://github.com/bambuo/cangjie-crypto"
 
 [dependencies]

@@ -3,7 +3,7 @@
   name = "cangjie_sha512"
   organization = ""
   description = "Pure-Cangjie SHA-512 (FIPS 180-4), no native/stdx dependency, constant-time-friendly"
-  version = "0.1.0"
+  version = "0.20261230.1"
   target-dir = ""
   script-dir = ""
   output-type = "static"
@@ -12,6 +12,7 @@
   link-option = ""
   package-configuration = {}
   license = ["MIT"]
+  tag = ["d2dd699", "20261230"]
   repository = "https://github.com/bambuo/cangjie-crypto"
 
 [dependencies]

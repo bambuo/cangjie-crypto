@@ -35,6 +35,17 @@ cjpm test     # 全部测试
 cjpm run --name cangjie_crypto_demo
 ```
 
+## 版本策略
+
+中央仓/cjpm 对 `version` 的校验比标准 semver 更严：只接受 `X.Y.Z` 三段数字，
+pre-release（`0.1.0-rc.1`）和 build metadata（`0.1.0+build`）均被拒绝（实测）。
+因此采用 **CalVer 点分 + tag 追溯**（已实机验证可打包）：
+
+- `version = "0.YYYYMMDD.N"` —— 日期进次版本号，N 为当天发布序号（如 `0.20261230.1`）；
+- `tag = ["<git 短哈希>", "YYYYMMDD"]` —— 提交哈希与日期进 meta-data 的 tag 字段，
+  产物与源码 commit 一一对应；
+- 同模块名+版本只能发布一次，重发必须递增 N。
+
 ## 发布到仓颉中心仓
 
 按依赖顺序发布（`cjpm bundle` 拒绝 path 依赖格式，发布前需把依赖改为中央仓版本格式）：

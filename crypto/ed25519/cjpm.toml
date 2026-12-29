@@ -3,7 +3,7 @@
   name = "cangjie_ed25519"
   organization = ""
   description = "Ed25519 (RFC 8032) signatures ported from Go stdlib with fiat-crypto constant-time scalar arithmetic"
-  version = "0.1.0"
+  version = "0.20261230.1"
   target-dir = ""
   script-dir = ""
   output-type = "static"
@@ -12,6 +12,7 @@
   link-option = ""
   package-configuration = {}
   license = ["BSD-3-Clause"]  # Go stdlib + fiat-crypto，不可改 MIT
+  tag = ["d2dd699", "20261230"]
   repository = "https://github.com/bambuo/cangjie-crypto"
 
 [dependencies]

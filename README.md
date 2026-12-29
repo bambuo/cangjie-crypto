@@ -66,5 +66,9 @@ bundle 对 warning 不阻断。
 
 ## 许可
 
-BSD-3-Clause。`crypto/ed25519/src/fiat_scalar.cj` 由 fiat-crypto 生成代码翻译而来，
-其原许可声明保留在该文件头部。
+按模块区分（各模块根目录有 LICENSE 文件，cjpm.toml 的 license 字段同步）：
+
+- `cangjie_hex` / `cangjie_sha512`：**MIT**（原创/独立实现）
+- `cangjie_ed25519`：**BSD-3-Clause**——移植自 Go 标准库，且 `src/fiat_scalar.cj`
+  是 fiat-crypto 生成代码的机械翻译，其 BSD 许可要求再分发时保留原声明（已保留在
+  该文件头部），故不可改标 MIT

@@ -23,4 +23,4 @@ cd encoding/hex && cjpm test
 
 ## 许可
 
-BSD-3-Clause
+MIT（见 LICENSE）

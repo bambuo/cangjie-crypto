@@ -19,4 +19,4 @@ let digest = sha512(data)   // 64 字节 Array<Byte>
 
 ## 许可
 
-BSD-3-Clause
+MIT（见 LICENSE）

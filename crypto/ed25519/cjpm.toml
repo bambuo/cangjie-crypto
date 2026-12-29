@@ -1,0 +1,21 @@
+[package]
+  cjc-version = "1.2.1"
+  name = "cangjie_ed25519"
+  organization = ""
+  description = "Ed25519 (RFC 8032) signatures ported from Go stdlib with fiat-crypto constant-time scalar arithmetic"
+  version = "0.1.0"
+  target-dir = ""
+  script-dir = ""
+  output-type = "static"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+  license = "BSD-3-Clause"
+  repository = "https://github.com/bambuo/cangjie-crypto"
+
+[dependencies]
+  cangjie_sha512 = { path = "../sha512" }
+
+[test-dependencies]
+  cangjie_hex = { path = "../../encoding/hex" }

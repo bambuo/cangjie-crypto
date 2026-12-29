@@ -1,0 +1,17 @@
+[package]
+  cjc-version = "1.2.1"
+  name = "cangjie_crypto_demo"
+  organization = ""
+  description = "cangjie-crypto demo binary: RFC 8032 TEST 1 sign/verify roundtrip (not published)"
+  version = "0.1.0"
+  target-dir = ""
+  script-dir = ""
+  output-type = "executable"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[dependencies]
+  cangjie_ed25519 = { path = "../crypto/ed25519" }
+  cangjie_hex = { path = "../encoding/hex" }

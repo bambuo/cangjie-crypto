@@ -1,0 +1,52 @@
+# cangjie-crypto
+
+Cangjie（仓颉）密码学库：为交易所 API 对接等场景提供纯仓颉实现的密码学原语，
+不依赖 native 库与 stdx，可单独发布到仓颉中心仓。
+
+## 模块
+
+| 模块 | 包名 | 说明 |
+|------|------|------|
+| `crypto/ed25519` | `cangjie_ed25519` | Ed25519 签名（RFC 8032），移植自 Go 标准库，含 fiat-crypto 恒定时间 mod L 标量算术 |
+| `crypto/sha512` | `cangjie_sha512` | SHA-512（FIPS 180-4），纯仓颉实现 |
+| `encoding/hex` | `cangjie_hex` | hex 编解码（`Array<Byte>` <-> hex `String`） |
+| `demo` | `cangjie_crypto_demo` | 演示可执行程序（RFC 8032 TEST 1，不发布） |
+
+依赖方向：`cangjie_ed25519` → `cangjie_sha512`；测试另依赖 `cangjie_hex`。
+
+## 用法
+
+```cangjie
+import cangjie_ed25519.newKeyFromSeed
+import cangjie_ed25519.sign
+import cangjie_ed25519.verify
+
+let priv = newKeyFromSeed(seed)          // ?PrivateKey
+let sig = sign(priv, message)             // 64 字节 R || S
+let ok = verify(priv.publicKey, message, sig)
+priv.destroy()                            // 尽力擦除密钥材料，用完立即调用
+```
+
+## 构建
+
+```sh
+cjpm build    # workspace 内全部模块
+cjpm test     # 全部测试
+cjpm run --name cangjie_crypto_demo
+```
+
+## 安全性
+
+- **恒定时间**：域运算（edwards25519 5×51 limb）、标量算术（fiat-crypto 机械翻译自
+  Go `crypto/internal/fips140/edwards25519/scalar_fiat.go`，Montgomery 域 4×64 limb）
+  均为无分支直线代码；生产二进制不含 BigInt。反汇编复查方法见各源文件头部声明，
+  复查工具：`python3 -I tools/audit_branches.py <二进制> --filter 'fiatScalar|^sc'`。
+- **已知边界**：`verify` 的 NAF 双标量乘为变时实现（仅处理公开数据，与 Go 标准库一致）；
+  `PrivateKey.destroy()` 为尽力擦除，未销毁的副本仍可能残留。
+- 测试覆盖：RFC 8032 官方向量、Go/Python 双 oracle、fiat 层程序生成向量（42 组）、
+  32 线程并发签名/验签、100 万字节 SHA-512。
+
+## 许可
+
+BSD-3-Clause。`crypto/ed25519/src/fiat_scalar.cj` 由 fiat-crypto 生成代码翻译而来，
+其原许可声明保留在该文件头部。

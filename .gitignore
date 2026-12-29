@@ -1,0 +1,5 @@
+target/
+cangjie-repo.toml
+*.cjp
+.DS_Store
+encoding/hex/cjpm.lock

@@ -1,0 +1,17 @@
+[package]
+  cjc-version = "1.2.1"
+  name = "cangjie_hex"
+  organization = ""
+  description = "Hex encoding/decoding helpers (Array<Byte> <-> hex String) for cangjie-crypto crypto libraries"
+  version = "0.1.0"
+  target-dir = ""
+  script-dir = ""
+  output-type = "static"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+  license = "BSD-3-Clause"
+  repository = "https://github.com/bambuo/cangjie-crypto"
+
+[dependencies]

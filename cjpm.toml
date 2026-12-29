@@ -1,0 +1,11 @@
+[workspace]
+  members = ["crypto/ed25519", "crypto/sha512", "encoding/hex", "demo"]
+  build-members = ["crypto/ed25519", "crypto/sha512", "encoding/hex", "demo"]
+  test-members = ["crypto/ed25519", "crypto/sha512", "encoding/hex", "demo"]
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  target-dir = ""
+  script-dir = ""
+
+[dependencies]

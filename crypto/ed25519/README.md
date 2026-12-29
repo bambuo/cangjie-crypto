@@ -1,7 +1,7 @@
 # cangjie_ed25519
 
 Ed25519 签名（RFC 8032），移植自 Go 标准库 `crypto/internal/fips140/edwards25519`，
-面向交易所 API（如 Binance ed25519 请求签名）等场景。
+适用于任何需要高安全性数字签名的场景。
 
 ## 用法
 

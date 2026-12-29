@@ -2,7 +2,7 @@
  * Ed25519 签名高层接口（纯 Ed25519，RFC 8032 兼容）。
  * 移植自 Go 标准库 crypto/internal/fips140/ed25519（BSD-3-Clause）。
  *
- * cangjie-crypto 场景：Binance 等交易所的 ed25519 API 请求签名。
+ * 提供通用的高安全性 Ed25519 签名能力。
  */
 
 package cangjie_ed25519

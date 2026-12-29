@@ -35,6 +35,24 @@ cjpm test     # 全部测试
 cjpm run --name cangjie_crypto_demo
 ```
 
+## 发布到仓颉中心仓
+
+按依赖顺序发布（`cjpm bundle` 拒绝 path 依赖格式，发布前需把依赖改为中央仓版本格式）：
+
+1. 在中心仓个人中心创建 API Token，项目根放置 `cangjie-repo.toml`
+   （registry = `https://pkg.cangjie-lang.cn/registry` + token；已在 .gitignore，勿提交）；
+2. `encoding/hex`（无依赖）→ `crypto/sha512`（test 依赖改 `cangjie_hex = "0.1.0"`）
+   → `crypto/ed25519`（依赖改 `cangjie_sha512 = "0.1.0"`）；
+3. 各模块目录内 `cjpm bundle && cjpm publish`；同模块名+版本只能发一次，重发须升版本。
+
+macOS 下 bundle/cjlint 需 `CANGJIE_HOME` 且 `DYLD_LIBRARY_PATH` 包含
+`$CANGJIE_HOME/tools/lib` 与 OpenSSL 3 的 lib 目录（cjpm 内部用 stdx SHA256 算校验和，
+缺 OpenSSL 3 会在校验和阶段 SIGABRT）。
+
+cjlint 告警策略：公开 API 的 G.ERR.01（异常注释）已修复；G.VAR.02（变量最小化作用域）
+与密码学恒定时间代码的中间变量写法系统性冲突（如 fiat 层、标量乘窗口），有意不修，
+bundle 对 warning 不阻断。
+
 ## 安全性
 
 - **恒定时间**：域运算（edwards25519 5×51 limb）、标量算术（fiat-crypto 机械翻译自

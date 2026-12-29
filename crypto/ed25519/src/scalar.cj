@@ -244,6 +244,9 @@ struct Scalar {
 
     // nonAdjacentForm 返回宽 w 的 NAF（变时标量乘用），w 取 2..8。
     // 仅用于验签（公开数据），且含 UInt64 左移丢高位，显式声明回绕语义。
+    //
+    // Throws:
+    // IllegalArgumentException - w 不在 2..8 范围内
     @OverflowWrapping
     func nonAdjacentForm(w: Int64): Array<Int64> {
         let b = this.bytes()

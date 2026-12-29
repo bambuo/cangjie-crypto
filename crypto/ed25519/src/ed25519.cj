@@ -108,6 +108,9 @@ public func newPrivateKey(privBytes: Array<Byte>): ?PrivateKey {
 }
 
 // sign 用 priv 对 message 签名，返回 64 字节签名（R || S）。
+//
+// Throws:
+// IllegalArgumentException - 内部错误：SHA-512 摘要长度异常（固定 64 字节输入下不会发生）
 public func sign(priv: PrivateKey, message: Array<Byte>): Array<Byte> {
     // r = SHA-512(prefix || M) mod L
     var r = Scalar()

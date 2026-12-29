@@ -13,5 +13,5 @@
   package-configuration = {}
 
 [dependencies]
-  cangjie_ed25519 = { path = "../crypto/ed25519" }
-  cangjie_hex = { path = "../encoding/hex" }
+  cangjie_ed25519 = "0.20261230.1"
+  cangjie_hex = "0.20261230.1"

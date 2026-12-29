@@ -115,6 +115,7 @@ func scalarFromHex(h: String): Scalar {{
 
 TESTS = f'''
 {TB}
+// cjlint-ignore -start !G.OTH.02 本块全部为公开测试向量（RFC 8032 / Go oracle / 程序生成），非敏感信息
 // Scalar 层：fiat-crypto 恒定时间实现。向量由 tools/gen_scalar_tests.py 生成
 // （L = 2^252 + 27742317777372353535851937790883648493，期望值全部由 Python 大数运算产生）。
 
@@ -266,6 +267,7 @@ func testSc64PrimitivesAgainstBigInt(): Unit {{
     check(fiatScalarCmovznzU64(oneU, a1, b1) == b1, "cmov z=1")
     check(fiatScalarCmovznzU64(zero, maxU, zero) == maxU && fiatScalarCmovznzU64(oneU, maxU, zero) == zero, "cmov extremes")
 }}
+// cjlint-ignore -end 结束屏蔽
 {TE}
 '''
 

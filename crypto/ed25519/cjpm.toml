@@ -16,7 +16,7 @@
   repository = "https://github.com/bambuo/cangjie-crypto"
 
 [dependencies]
-  cangjie_sha512 = { path = "../sha512" }
+  cangjie_sha512 = "0.20261230.1"
 
 [test-dependencies]
-  cangjie_hex = { path = "../../encoding/hex" }
+  cangjie_hex = "0.20261230.1"

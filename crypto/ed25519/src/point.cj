@@ -25,6 +25,9 @@ func pointFromLEBytes(b: Array<Byte>): Point {
 // checkPointInitialized 拒绝把零值 Point 当输入：曲线上不存在 x=y=0 的点，
 // 所以 x、y 同时全零唯一标识未初始化（Go 原版同样在此 panic）。
 // 该分支不依赖秘密（“是否初始化”不是秘密数据），不影响恒定时间性质。
+//
+// Throws:
+// IllegalStateException - p 为未初始化的零值 Point
 func checkPointInitialized(p: Point, what: String): Unit {
     if (p.x.isZero() && p.y.isZero()) {
         throw IllegalStateException("edwards25519: use of uninitialized Point (${what})")

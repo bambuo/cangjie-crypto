@@ -1,0 +1,4 @@
+version = 0
+
+[requires]
+  cangjie_hex = {version = "0.20261230.1"}
